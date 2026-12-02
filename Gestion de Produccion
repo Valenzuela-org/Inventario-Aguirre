@@ -424,3 +424,35 @@ case 5:
                     }
                 }
                 break;
+
+
+
+
+//Clase para gestion de ordenes 
+class OrdenProduccion
+{
+    public int NumeroOrden { get; set; }
+    public string CodigoProducto { get; set; } = "";
+    public string NombreProducto { get; set; } = "";
+    public string Color { get; set; } = "";
+    public string Talla { get; set; } = "";
+    public string Encargado { get; set; } = "";
+    public int CantidadProgramada { get; set; }
+    public int CantidadProducida { get; set; }
+    public int CantidadDefectuosa { get; set; }
+    public DateTime FechaRegistro { get; set; } = DateTime.Now;
+
+    //Determinar automáticamente el estado de la orden
+    public string Estado
+    {
+        get
+        {
+            if (CantidadProducida == 0)
+                return "Pendiente";
+
+            if (CantidadProducida >= CantidadProgramada)
+                return "Completada";
+
+            return "En producción";
+        }
+    }
