@@ -68,14 +68,6 @@ int opcion = 0;
 
 do
 {
-  //Declaración de variables temporales para el registro de productos
-  string codigoProducto= "";
-  string nombreProducto= "";
-  string colorProducto= "";
-  string tallaProducto= "";
-  string cantidadPedido= "";
-  string cantidadProducida= "";                  
-  string cantidadDefectuosa= "";
 
 Console.Clear();
 Console.WriteLine("==========================================");
@@ -93,84 +85,9 @@ MostrarMenu();
   {
     switch(opcion)
     {
-          case 1:
-            //Mostrar encabezado para el ingreso de lote masivos de productos
-            Console.Clear();
-            Console.WriteLine("==========================================");
-            Console.WriteLine("     INGRESO DE LOTE DE PRODUCTOS");
-            Console.WriteLine("==========================================");
-
-            //Validación del encargado del lote
-            string encargadoLote = Producto.ValidarEncargado("Seleccione el encargado del lote:");
-            int cantidadProductos = 0;
-            while (true)
-            {
-                Console.Write("¿Cuántos productos deseas registrar en este lote?: ");
-                if (int.TryParse(Console.ReadLine(), out cantidadProductos) && cantidadProductos > 0)
-                {
-                    break;
-                }
-                Console.WriteLine("Error: Debe ingresar un número entero mayor que cero. Intente de nuevo.\n");
-            }
-
-            //Bucle para registrar cada producto en el lote
-            for (int i = 0; i < cantidadProductos; i++)
-            {
-                Console.WriteLine($"\n--- Registro del producto {i + 1} de {cantidadProductos} ---");
-
-                codigoProducto = "";
-                bool codigoValido = false;
-
-                //Evitar que se repita el código del producto en el inventario
-                while (!codigoValido)
-                {
-                    codigoProducto = Producto.ValidarCodigo("Ingrese el código del producto: ");
-                    
-                    if (codigoProducto.Equals("SALIR", StringComparison.OrdinalIgnoreCase))
-                    {
-                        break;
-                    }
-
-                    if (productos.Exists(p => p.Codigo.Equals(codigoProducto, StringComparison.OrdinalIgnoreCase)))
-                    {
-                        Console.WriteLine("Error: El código del producto ya existe en el inventario. Intente con otro.");
-                    }
-                    else
-                    {
-                        codigoValido = true;
-                    }
-                }
-
-                if (codigoProducto.Equals("SALIR", StringComparison.OrdinalIgnoreCase))
-                {
-                    break;
-                }
-
-                //Validación de otros campos del producto
-                nombreProducto = Producto.ValidarProducto("Ingrese el nombre del producto: ");
-                colorProducto = Producto.ValidarColor("Ingrese el color del producto: ");
-                tallaProducto = Producto.ValidarTalla("Ingrese la talla del producto: ");
-
-                //Inserta el producto en la lista de productos
-                productos.Add(new Producto
-                {
-                    Codigo = codigoProducto,
-                    Nombre = nombreProducto,
-                    Color = colorProducto,
-                    Talla = tallaProducto,
-                    Encargado = encargadoLote,
-                    FechaRegistro = DateTime.Now,
-                    CantidadPedido = cantidadPedido,
-                    CantidadProducida = cantidadProducida,
-                    CantidadDefectuosa = cantidadDefectuosa
-                });
-
-                Console.WriteLine("¡Producto registrado correctamente en este lote!");
-            }
-
-            Console.WriteLine("\nPresione cualquier tecla para continuar...");
-            Console.ReadKey();
-            break;
+        case 1:
+          RegistroProductos.RegistrarLote(productos);
+          break;
             
         case 2:
             //Mostrar encabezado para la actualización de productos existentes
